@@ -1,13 +1,21 @@
 
 import { useState, useEffect, useRef } from "react";
 import { NavLink } from "react-router-dom";
+
 import {
+  LayoutDashboard,
+  Users,
+  Package,
+  Plus,
+  FileText,
+  ShoppingCart,
+  Settings,
   UserRound,
   UserRoundPen,
   LogOut,
   ChevronUp,
+  Wifi,
 } from "lucide-react";
-
 
 const mockUser = {
   name: "Admin User",
@@ -22,7 +30,6 @@ export default function Sidebar({
   onOpenLogoutModal,
 }) {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
-
   const userMenuRef = useRef(null);
 
   useEffect(() => {
@@ -43,159 +50,155 @@ export default function Sidebar({
   }, []);
 
   const links = [
-    { name: "Dashboard", path: "/dashboard" },
-    { name: "Users", path: "/dashboard/users" },
-    { name: "Products", path: "/dashboard/products" },
-    { name: "Add Product", path: "/dashboard/products/new" },
-    { name: "Orders", path: "/dashboard/orders" },
-    { name: "Carts", path: "/dashboard/carts" },
-    { name: "Settings", path: "/dashboard/settings" },
+    {
+      name: "Dashboard",
+      path: "/dashboard",
+      icon: LayoutDashboard,
+    },
+    {
+      name: "Users",
+      path: "/dashboard/users",
+      icon: Users,
+    },
+    {
+      name: "Products",
+      path: "/dashboard/products",
+      icon: Package,
+    },
+    {
+      name: "Add Product",
+      path: "/dashboard/products/new",
+      icon: Plus,
+    },
+    {
+      name: "Orders",
+      path: "/dashboard/orders",
+      icon: FileText,
+    },
+    {
+      name: "Carts",
+      path: "/dashboard/carts",
+      icon: ShoppingCart,
+    },
+    {
+      name: "Settings",
+      path: "/dashboard/settings",
+      icon: Settings,
+    },
   ];
 
   return (
     <>
-     
+      {/* Mobile Overlay */}
       {isOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 md:hidden"
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm md:hidden"
           onClick={onClose}
         />
       )}
 
+      {/* Sidebar */}
       <aside
-
         className={`
           fixed inset-y-0 left-0 z-50
-          flex h-screen w-64 shrink-0 flex-col
-          overflow-y-auto border-r border-gray-700
-          bg-gray-900 p-4 text-white shadow-sm
-          transition-colors duration-300
+          flex h-screen w-72 shrink-0 flex-col
+          overflow-y-auto border-r p-5
+          bg-white text-slate-900
+          dark:bg-slate-900 dark:text-white
+          shadow-sm transition-all duration-300
           md:sticky md:top-0 md:translate-x-0
           ${isOpen ? "translate-x-0" : "-translate-x-full"}
         `}
-
+        style={{
+          borderColor: "var(--border-app)",
+        }}
       >
-     
-        <h2 className="mb-8 shrink-0 text-xl font-bold">
-          Admin Panel
-        </h2>
+        {/* Brand */}
+        <div className="mb-8 shrink-0 px-1">
+          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.35em] text-cyan-500">
+            Commerce
+          </p>
 
-       
-        <nav className="flex shrink-0 flex-col gap-2">
-          {links.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              end={link.path === "/dashboard"}
-              onClick={onClose}
-              className={({ isActive }) =>
-                `rounded-lg px-4 py-3 transition-colors ${isActive
-                  ? "bg-blue-600 text-white"
-                  : "text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white"
-                }`
-              }
-            >
-              {link.name}
-            </NavLink>
-          ))}
-        </nav>
-
-       
-        <div
-          ref={userMenuRef}
-          className="relative mt-auto shrink-0 border-t border-gray-700 pt-4"
-        >
-         
-          {isUserMenuOpen && (
-
-            <div
-              className="absolute bottom-full left-0 right-0 z-[60] mb-2 rounded-xl border border-gray-200 bg-white p-2 shadow-xl dark:border-gray-700 dark:bg-gray-800"
-              role="menu"
-              aria-label="User menu"
-            >
-
-              <button
-                type="button"
-                role="menuitem"
-                onClick={() => {
-                  setIsUserMenuOpen(false);
-                  onClose?.();
-                }}
-                className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-gray-200 dark:hover:bg-gray-700 dark:hover:text-white"              >
-                <UserRound size={18} />
-                <span>View Profile</span>
-              </button>
-
-              <button
-                type="button"
-                role="menuitem"
-                onClick={() => {
-                  setIsUserMenuOpen(false);
-                  onClose?.();
-                }}
-                className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-gray-200 dark:hover:bg-gray-700 dark:hover:text-white"
-              >
-                <UserRoundPen size={18} />
-                <span>Edit Profile</span>
-              </button>
-
-              <div className="my-1 border-t border-gray-200 dark:border-gray-700" />
-
-              <button
-                type="button"
-                role="menuitem"
-                onClick={() => {
-                  setIsUserMenuOpen(false);
-                  onOpenLogoutModal?.();
-                }}
-                className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm text-red-600 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10 dark:hover:text-red-300"
-              >
-                <LogOut size={18} />
-                <span>Logout</span>
-              </button>
-            </div>
-          )}
-
-          <button
-            type="button"
-            onClick={() => setIsUserMenuOpen((prev) => !prev)}
-            aria-expanded={isUserMenuOpen}
-            aria-haspopup="menu"
-            aria-label="Toggle user menu"
-            className="flex w-full min-w-0 items-center gap-3 rounded-lg p-2 text-left transition-colors hover:bg-gray-100 dark:hover:bg-gray-800"
+          <h2
+            className="text-2xl font-bold tracking-tight"
+            style={{ color: "var(--text-primary)" }}
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-blue-100 text-blue-700">
-              {user.image ? (
-                <img
-                  src={user.image}
-                  alt={`${user.name}'s avatar`}
-                  className="h-full w-full object-cover"
-                  onError={(event) => {
-                    event.currentTarget.style.display = "none";
-                  }}
-                />
-              ) : (
-                <UserRound size={22} />
-              )}
-            </span>
-
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-semibold">
-                {user.name}
-              </span>
-              <span className="block truncate text-xs text-gray-500 dark:text-gray-400">
-                {user.role}
-              </span>
-            </span>
-
-            <ChevronUp
-              size={16}
-              className={`shrink-0 text-gray-400 transition-transform ${isUserMenuOpen ? "rotate-180" : ""
-                }`}
-            />
-          </button>
+            Admin Panel
+          </h2>
         </div>
 
+        {/* Navigation */}
+        <nav className="flex shrink-0 flex-col gap-2">
+          {links.map((link) => {
+            const Icon = link.icon;
+
+            return (
+              <NavLink
+                key={link.path}
+                to={link.path}
+                end={link.path === "/dashboard"}
+                onClick={onClose}
+                className={({ isActive }) =>
+                  `
+                    group flex items-center gap-3
+                    rounded-2xl px-4 py-3.5
+                    text-sm font-semibold
+                    transition-all duration-200
+                    ${
+                      isActive
+                        ? "bg-slate-800 text-white dark:bg-cyan-600"
+                        : "hover:bg-slate-100 dark:hover:bg-slate-800"
+                    }
+                  `
+                }
+                style={({ isActive }) =>
+                  isActive
+                    ? {}
+                    : { color: "var(--text-primary)" }
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <Icon
+                      size={19}
+                      strokeWidth={1.9}
+                      className={
+                        isActive
+                          ? "text-white"
+                          : "opacity-80 transition-transform duration-200 group-hover:scale-110"
+                      }
+                    />
+
+                    <span>{link.name}</span>
+                  </>
+                )}
+              </NavLink>
+            );
+          })}
+        </nav>
+
+        {/* Bottom Section */}
+        <div className="mt-auto shrink-0 pt-8">
+
+  
+
+          {/* API Status Card */}
+          <div className="rounded-[24px] bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-600 p-4 text-white shadow-lg shadow-cyan-500/20">
+            <div className="mb-2 flex items-center gap-2">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-white" />
+
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em]">
+                Live
+              </span>
+
+              <Wifi size={15} className="ml-auto" />
+            </div>
+
+            <p className="text-sm font-bold leading-6">
+              Connected to the E-commerce API
+            </p>
+          </div>
+        </div>
       </aside>
     </>
   );
