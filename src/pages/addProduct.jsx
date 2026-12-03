@@ -147,7 +147,11 @@ export default function AddProduct() {
       return;
     }
 
-    if (!Number.isInteger(stock) || stock < 0) {
+    if (
+      formData.stock === "" ||
+      !Number.isInteger(stock) ||
+      stock < 0
+    ) {
       toast.error("Stock must be a non-negative whole number.");
       return;
     }
@@ -193,6 +197,9 @@ export default function AddProduct() {
     if (formData.brand.trim()) {
       productData.append("brand", formData.brand.trim());
     }
+
+    // Tags - JSON array string
+    productData.append("tags", JSON.stringify(tags));
 
     // Boolean fields
     productData.append("featured", String(formData.featured));
