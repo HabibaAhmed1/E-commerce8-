@@ -6,6 +6,7 @@ import AdminLayout from "./components/layout/AdminLayout";
 import ProtectedRoute from "./components/protectedRoute";
 
 import Login from "./pages/login";
+import Register from "./pages/register";
 import Dashboard from "./pages/dashboardHome";
 import ProductsList from "./pages/productsList";
 import AddProduct from "./pages/addProduct";
@@ -32,6 +33,9 @@ function App() {
 
         {/* Login page */}
         <Route path="/login" element={<Login />} />
+        
+        {/* register page */}
+        <Route path="/register" element={<Register />} />
 
         {/* Protected dashboard routes */}
         <Route element={<ProtectedRoute />}>
