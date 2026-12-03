@@ -1,4 +1,9 @@
+
 @import "tailwindcss";
+
+/* =========================================
+   GLOBAL LAYOUT
+========================================= */
 
 html,
 body,
@@ -6,4 +11,126 @@ body,
   min-height: 100%;
   margin: 0;
   background-color: var(--bg-app);
+  color: var(--text-primary);
+}
+
+html {
+  background: var(--bg-app);
+}
+
+body,
+#root {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+}
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* =========================================
+   GLOBAL DARK MODE
+   يعتمد على CSS Variables فقط
+========================================= */
+
+.dark body,
+.dark #root {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+}
+
+/* Backgrounds */
+
+.dark .bg-white,
+.dark .bg-gray-50,
+.dark .bg-gray-100,
+.dark .bg-slate-50,
+.dark .bg-slate-100,
+.dark .bg-zinc-50,
+.dark .bg-zinc-100 {
+  background-color: var(--bg-surface) !important;
+}
+
+.dark .bg-gray-200,
+.dark .bg-slate-200,
+.dark .bg-zinc-200 {
+  background-color: var(--bg-surface-secondary) !important;
+}
+
+/* Text */
+
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-gray-700,
+.dark .text-slate-950,
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-slate-700,
+.dark .text-zinc-900,
+.dark .text-zinc-800 {
+  color: var(--text-primary) !important;
+}
+
+.dark .text-gray-600,
+.dark .text-gray-500,
+.dark .text-slate-600,
+.dark .text-slate-500,
+.dark .text-zinc-600,
+.dark .text-zinc-500 {
+  color: var(--text-secondary) !important;
+}
+
+/* Borders */
+
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-zinc-100,
+.dark .border-zinc-200 {
+  border-color: var(--border-app) !important;
+}
+
+/* Inputs */
+
+.dark input:not([type="checkbox"]):not([type="radio"]),
+.dark textarea,
+.dark select {
+  background-color: var(--bg-surface-secondary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-app) !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: var(--text-muted) !important;
+}
+
+/* Tables */
+
+.dark table {
+  color: var(--text-primary);
+}
+
+.dark th,
+.dark td {
+  border-color: var(--border-app);
+}
+
+/* Hover */
+
+.dark .hover\:bg-gray-50:hover,
+.dark .hover\:bg-gray-100:hover,
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-100:hover {
+  background-color: var(--bg-surface-secondary) !important;
+}
+
+/* Shadows */
+
+.dark .shadow-sm,
+.dark .shadow-md,
+.dark .shadow-lg,
+.dark .shadow-xl {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
 }

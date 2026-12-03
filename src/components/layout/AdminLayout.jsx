@@ -12,24 +12,30 @@ export default function AdminLayout() {
 
   const navigate = useNavigate();
 
+  // Read saved theme
   const [isDarkMode, setIsDarkMode] = useState(() => {
     return localStorage.getItem("theme") === "dark";
   });
 
+  // Apply theme to the entire application
   useEffect(() => {
     const root = document.documentElement;
 
-    root.classList.toggle("dark", isDarkMode);
+    if (isDarkMode) {
+      root.classList.add("dark");
+      root.style.colorScheme = "dark";
+    } else {
+      root.classList.remove("dark");
+      root.style.colorScheme = "light";
+    }
 
-    localStorage.setItem(
-      "theme",
-      isDarkMode ? "dark" : "light"
-    );
+    localStorage.setItem("theme", isDarkMode ? "dark" : "light");
   }, [isDarkMode]);
 
-  function toggleDarkMode() {
-    setIsDarkMode((prev) => !prev);
-  }
+  // Toggle between light and dark
+  const toggleDarkMode = () => {
+    setIsDarkMode((currentMode) => !currentMode);
+  };
 
   const handleConfirmLogout = () => {
     setIsLogoutModalOpen(false);
@@ -37,7 +43,7 @@ export default function AdminLayout() {
   };
 
   return (
-    <div className="flex min-h-screen w-full bg-[var(--bg-app)] text-[var(--text-primary)] transition-colors">
+    <div className="flex min-h-screen w-full bg-[var(--bg-app)] text-[var(--text-primary)] transition-colors duration-300">
 
       <SideBar
         isOpen={isSidebarOpen}
@@ -54,7 +60,7 @@ export default function AdminLayout() {
           onOpenLogoutModal={() => setIsLogoutModalOpen(true)}
         />
 
-        <main className="min-h-0 flex-1 bg-[var(--bg-app)] transition-colors">
+        <main className="min-h-0 flex-1 bg-[var(--bg-app)] text-[var(--text-primary)] transition-colors duration-300">
           <Outlet />
         </main>
 
